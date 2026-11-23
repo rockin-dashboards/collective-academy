@@ -645,7 +645,9 @@
 // ═══════════════════════════════════════════════════════════════════
 // DASHBOARD META — update this on every publish
 // ═══════════════════════════════════════════════════════════════════
+// __DASH_UPDATE_START__
 const DASH_UPDATE={date:'2026-11-17T22:00:00Z',by:'Luz'};
+// __DASH_UPDATE_END__
 
 // ═══════════════════════════════════════════════════════════════════
 // SNAPSHOT META — when the hardcoded data objects were last captured
@@ -653,7 +655,9 @@ const DASH_UPDATE={date:'2026-11-17T22:00:00Z',by:'Luz'};
 // Netlify failures), but this timestamp confirms the objects below
 // reflect the latest quarterly numbers.
 // ═══════════════════════════════════════════════════════════════════
+// __SNAPSHOT_META_START__
 const SNAPSHOT_META={date:'2026-11-17T22:00:00Z',by:'Luz',note:'Q4 corte 17-nov — Buen Fin datos completos Nov 4-17 + 6 intenciones de compra reales vía UTM'};
+// __SNAPSHOT_META_END__
 
 function renderUpdateInfo(){
   const pad=n=>String(n).padStart(2,'0');
@@ -1126,6 +1130,7 @@ function initMeta(){
   }
 }
 
+// __META_CAMPAIGNS_START__
 const metaCampaigns={
   q3:[
     {name:"Cursos_Interacción",obj:"Engagement",st:"paused",spend:23514.87,imp:584462,reach:394762,clicks:9603,ctr:1.64,cpc:2.45,conv:68,convType:"aplicaciones",cpa:345.81},
@@ -1164,7 +1169,9 @@ const metaCampaigns={
     {name:"Carrusel",obj:"Engagement",st:"paused",spend:1767.16,imp:33434,reach:23839,clicks:379,ctr:1.13,cpc:4.66,conv:1,convType:"aplicaciones",cpa:1767.16}
   ]
 };
+// __META_CAMPAIGNS_END__
 
+// __GOOGLE_CAMPAIGNS_START__
 // ── Campaign data (Google) ──
 const googleCampaigns={
   q3:[
@@ -1178,7 +1185,9 @@ const googleCampaigns={
   ],
   q4:[]
 };
+// __GOOGLE_CAMPAIGNS_END__
 
+// __GOOGLE_KEYWORDS_START__
 const googleKeywords={
   q3:[
     {term:"bootcamp ventas b2b",clicks:95,ctr:12.3,cost:790,cpc:8.32},
@@ -1192,6 +1201,7 @@ const googleKeywords={
   ],
   q4:[]
 };
+// __GOOGLE_KEYWORDS_END__
 
 // ── Buen Fin 2026 data (13-17 nov, warm-up desde 4 nov) ──
 const buenFinData={

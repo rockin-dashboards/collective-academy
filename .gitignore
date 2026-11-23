@@ -7,3 +7,10 @@
 
 # Local Netlify folder
 .netlify
+
+# CI-generated data (ephemeral)
+data/*.json
+
+# Python
+__pycache__/
+*.pyc
