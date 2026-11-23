@@ -14,7 +14,7 @@ entorno.exigir("GOOGLE_ADS_DEVELOPER_TOKEN", "GOOGLE_ADS_CLIENT_ID",
 
 from google.ads.googleads.client import GoogleAdsClient
 
-API_VERSION = "v18"
+API_VERSION = "v25"
 CUSTOMER_ID = "7150556785"
 
 try:
