@@ -75,14 +75,17 @@ def fetch_campaigns(since, until):
         ctr = round(float(ins.get("ctr", 0)), 2)
         cpc = round(float(ins.get("cpc", 0)), 2)
 
-        conv = 0
-        conv_type = ""
+        conv = None
+        conv_type = "sin dato"
         actions = ins.get("actions", [])
         for act_type, label in [
+            ("leadgen.other", "clientes potenciales"),
+            ("onsite_conversion.lead_grouped", "clientes potenciales"),
+            ("lead", "clientes potenciales"),
             ("offsite_conversion.fb_pixel_complete_registration", "registros"),
             ("offsite_conversion.fb_pixel_purchase", "compras"),
             ("offsite_conversion.fb_pixel_lead", "leads"),
-            ("submit_application", "aplicaciones"),
+            ("submit_application", "intenciones de compra"),
         ]:
             match = next((a for a in actions if a.get("action_type") == act_type), None)
             if match:
@@ -90,7 +93,7 @@ def fetch_campaigns(since, until):
                 conv_type = label
                 break
 
-        cpa = round(spent / conv, 2) if conv > 0 else None
+        cpa = round(spent / conv, 2) if conv is not None and conv > 0 else None
         camps.append({
             "name": name,
             "obj": OBJ_MAP.get(c.get("objective"), c.get("objective", "")),

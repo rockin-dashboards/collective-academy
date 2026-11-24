@@ -139,6 +139,13 @@ def main():
     block = build_meta_campaigns(meta_data)
     if block:
         html = replace_block(html, "META_CAMPAIGNS", block)
+        # Tras una extracción Q4 correcta, mostrar por defecto los datos actualizados.
+        # El reporte CSV fijo sigue disponible explícitamente como opción histórica.
+        if meta_data.get("campaigns", {}).get("q4"):
+            html = html.replace(
+                '<option value="snapshot" selected>Reporte Meta · 1–24 nov 2026</option>\n            <option value="all">Todo el Q</option>',
+                '<option value="snapshot">Reporte Meta · 1–24 nov 2026</option>\n            <option value="all" selected>Todo el Q</option>',
+            )
         n_meta = sum(len(meta_data["campaigns"].get(q, [])) for q in QUARTERS)
         parts.append(f"Meta {n_meta} camps")
         changed = True
