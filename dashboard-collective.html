@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -312,6 +312,10 @@
       <div class="nav-item" data-sec="sec4">
         <span class="idx">04</span>
         <div class="ntxt"><div class="ntitle">Buen Fin</div><div class="nsub">13-17 nov · Promo especial</div></div>
+      </div>
+      <div class="nav-item" data-sec="sec5">
+        <span class="idx">05</span>
+        <div class="ntxt"><div class="ntitle">Black Friday</div><div class="nsub">25-29 nov · Leadform</div></div>
       </div>
     </nav>
     <div class="sidebar-sources">
@@ -688,6 +692,107 @@
       <div class="insights" id="bfInsights"></div>
   </div>
 
+  <div class="section" id="sec5">
+    <div class="sec-head">
+      <h2>Black Friday 2026 · 25-29 nov</h2>
+      <p class="sec-sub">Campaña Leadform: leads calificados B2B vía Meta Ads · 25-29 noviembre</p>
+    </div>
+
+      <div class="card" style="margin-bottom:16px;border-left:3px solid #111">
+        <h3>Campaña Black Friday</h3>
+        <div class="cardsub">Leadform con formulario nativo de Meta para captura de leads B2B</div>
+        <div style="display:flex;gap:0;margin-top:12px;border-radius:8px;overflow:hidden;height:36px;font-family:'IBM Plex Mono';font-size:11px">
+          <div style="flex:1;background:#1a1a2e;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600">Black Friday · 25-29 nov</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;font-family:'IBM Plex Mono'">
+          <span>25 nov</span><span>29 nov</span>
+        </div>
+      </div>
+
+      <div class="krow" id="bfridayKpis"></div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h3>Campaña Meta — Black Friday Leadform <span class="live-badge" id="bfridayMetaLive" style="display:none">LIVE</span></h3>
+        <div class="cardsub">Leadform con formulario LD_Black_Friday · cuenta 10100128746698390</div>
+        <div class="tbl-wrap" style="border:none">
+          <table id="bfridayMetaTable">
+            <thead><tr><th>Elemento</th><th>Estado</th><th>Inversión</th><th>Impr.</th><th>Alcance</th><th>Clics</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Leads</th><th>CPL</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h3>Desglose por Adset</h3>
+        <div class="cardsub">Segmentación de audiencias Black Friday Leadform</div>
+        <div class="tbl-wrap" style="border:none">
+          <table id="bfridayAdsetTable">
+            <thead><tr><th>Adset</th><th>Estado</th><th>Inversión</th><th>Impr.</th><th>Alcance</th><th>Clics</th><th>CTR</th><th>CPC</th><th>Leads</th><th>CPL</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Inversión por creativo</h3>
+          <div class="cardsub">Distribución del gasto Black Friday</div>
+          <div class="chart-box sm"><canvas id="bfridaySpendChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Leads por creativo</h3>
+          <div class="cardsub">Clientes potenciales generados por cada creativo</div>
+          <div class="chart-box sm"><canvas id="bfridayLeadChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Venta Black Friday -->
+      <div class="card" style="margin-top:16px;border-left:3px solid var(--lime)">
+        <h3>Venta Black Friday</h3>
+        <div class="cardsub">Inscripciones completadas durante campaña Black Friday</div>
+        <div class="krow" id="bfridaySaleKpis" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Top 8 Empresas -->
+      <div class="card" style="margin-top:16px;border-left:3px solid var(--violet)">
+        <h3>Top 8 Empresas — Leads Black Friday</h3>
+        <div class="cardsub">Perfiles de negocio que llegaron por leadform · ordenados por relevancia</div>
+        <div class="tbl-wrap" style="border:none;margin-top:12px">
+          <table id="bfridayEmpresasTable">
+            <thead><tr><th>Empresa</th><th>Contacto</th><th>Cargo</th><th>Industria</th><th>Tamaño</th><th>Plataforma</th><th>Fecha</th><th>Creativo</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Creativos Black Friday -->
+      <div class="card" style="margin-top:16px;border-left:3px solid #111">
+        <h3>Rendimiento por creativo · Black Friday</h3>
+        <div class="cardsub">Creativos con métricas de rendimiento · Leadform</div>
+        <div class="tbl-wrap" style="border:none;margin-top:12px">
+          <table id="bfridayCreativesTable">
+            <thead><tr><th>Creativo</th><th>Tipo</th><th>Preview</th><th>Inversión</th><th>Impr.</th><th>Alcance</th><th>Clics</th><th>CTR</th><th>CPM</th><th>Leads</th><th>CPL</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Leads por plataforma</h3>
+          <div class="cardsub">Instagram vs Facebook</div>
+          <div class="chart-box sm"><canvas id="bfridayPlatChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Leads por adset</h3>
+          <div class="cardsub">Distribución por segmento de audiencia</div>
+          <div class="chart-box sm"><canvas id="bfridayAdsetChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="insights" id="bfridayInsights"></div>
+  </div>
+
   <footer>
     <div><span class="logo-sm">rockin<span class="dot">.</span></span> · growth team</div>
     <div style="margin-top:6px">Fuentes: Meta Ads API · Google Ads API · Google Sheets · Twenty CRM (conectada) · MXN · Q3 2026</div>
@@ -701,7 +806,7 @@
 // DASHBOARD META — update this on every publish
 // ═══════════════════════════════════════════════════════════════════
 // __DASH_UPDATE_START__
-const DASH_UPDATE={date:'2026-12-01T02:00:52Z',by:'CI'};
+const DASH_UPDATE={date:'2026-12-01T18:00:00Z',by:'Luz'};
 // __DASH_UPDATE_END__
 
 // ═══════════════════════════════════════════════════════════════════
@@ -711,7 +816,7 @@ const DASH_UPDATE={date:'2026-12-01T02:00:52Z',by:'CI'};
 // reflect the latest quarterly numbers.
 // ═══════════════════════════════════════════════════════════════════
 // __SNAPSHOT_META_START__
-const SNAPSHOT_META={date:'2026-12-01T02:00:52Z',by:'CI',note:'Actualización automática 01-dec — Meta 47 camps, Google 16 camps, 80 keywords'};
+const SNAPSHOT_META={date:'2026-12-01T18:00:00Z',by:'Luz',note:'Q4 corte 01-dic — pestaña Black Friday: 11 leads BF, $8.9K inversión, 1 venta $4.1K, top 8 empresas, 5 creativos'};
 // __SNAPSHOT_META_END__
 
 function renderUpdateInfo(){
@@ -1416,6 +1521,55 @@ const buenFinCreatives=[
   {name:'Teaser Rojo Imagen',type:'IMG',phase:'Promo',camp:'RMKT',adset:'RMKT BF',spend:45.50,imp:541,reach:412,clicks:8,ctr:1.48,cpc:5.69,conv:0,cpa:null}
 ];
 
+// â”€â”€ Black Friday 2026 data (25-29 nov, Leadform) â”€â”€
+const blackFridayData={
+  campaign:{name:'Black_Friday_Leadform',st:'active',spend:8935.30,imp:26893,reach:7136,clicks:313,ctr:1.16,cpc:28.55,cpm:332.25,conv:11,convType:'clientes potenciales',cpa:812.30},
+  adsets:[
+    {name:'MX_MF_25-50_FBIG_RMKT',st:'active',spend:1192.52,imp:4288,reach:985,clicks:36,ctr:0.84,cpc:33.13,conv:1,cpa:1192.52},
+    {name:'Cursos y compradores',st:'active',spend:987.41,imp:2874,reach:1123,clicks:28,ctr:0.97,cpc:35.26,conv:1,cpa:987.41},
+    {name:'Nivel_Educación',st:'active',spend:3862.15,imp:11431,reach:2918,clicks:142,ctr:1.24,cpc:27.20,conv:5,cpa:772.43},
+    {name:'ADV+',st:'active',spend:2893.22,imp:8300,reach:2110,clicks:107,ctr:1.29,cpc:27.04,conv:4,cpa:723.31}
+  ],
+  leads:[
+    {name:'Erika L',empresa:'Ar',cargo:'Subdirector',plat:'ig',date:'11/25',creative:'Teaser_Blanco',adset:'RMKT'},
+    {name:'Alejandro Mellado',empresa:'Worldwide',cargo:'Sr CRA',plat:'fb',date:'11/26',creative:'Teaser_Blanco',adset:'Cursos y compradores'},
+    {name:'Benjamin Balboa',empresa:'Grupo Alfer',cargo:'Director',plat:'ig',date:'11/26',creative:'Teaser_Blanco',adset:'Nivel_Educación'},
+    {name:'Omar Perez',empresa:'Hub',cargo:'DT',plat:'fb',date:'11/27',creative:'Teaser_Blanco',adset:'ADV+'},
+    {name:'Miguel Angel Sereno',empresa:'Kyda',cargo:'Architect',plat:'ig',date:'11/27',creative:'Boost (Video)',adset:'Nivel_Educación'},
+    {name:'Pame Roche',empresa:'EP Agencia',cargo:'CEO',plat:'ig',date:'11/28',creative:'Boost (Video)',adset:'ADV+'},
+    {name:'Esmeralda De Los Reyes',empresa:'Instituto Cultural Helénico',cargo:'Dir. Administración y Proyectos',plat:'ig',date:'11/28',creative:'Boost (Video)',adset:'ADV+'},
+    {name:'Miguel Ángel Salazar',empresa:'Odin Security',cargo:'Sales Director',plat:'ig',date:'11/28',creative:'Teaser_Imagen',adset:'Nivel_Educación'},
+    {name:'Mariana GM',empresa:'Kueski',cargo:'Sr Product Mkt Mgr',plat:'ig',date:'11/28',creative:'Teaser_Imagen',adset:'Nivel_Educación'},
+    {name:'A Tovar Soler',empresa:'Siigo',cargo:'PM',plat:'ig',date:'11/29',creative:'Boost (Video)',adset:'Nivel_Educación'},
+    {name:'Enrique Ortiz',empresa:'Konfío',cargo:'CRM Director',plat:'ig',date:'11/29',creative:'Boost (Video)',adset:'ADV+'}
+  ],
+  bootcampLeads:[
+    {name:'Irving Cuautle',empresa:'Risi Technologies',cargo:'CGO',plat:'fb',date:'11/24',creative:'Teaser_Bootcamps'},
+    {name:'Carlos Rojas Zamudio',empresa:'LETMEX & TIMCO',cargo:'Digital Sales Strategist',plat:'ig',date:'11/25',creative:'Teaser_Bootcamps'},
+    {name:'Manuel García',empresa:'Tcm',cargo:'CTO',plat:'ig',date:'11/25',creative:'Teaser_Bootcamps'}
+  ],
+  ventasBF:1,
+  ingresoBF:4125.00,
+  topEmpresas:[
+    {empresa:'Konfío',contacto:'Enrique Ortiz',cargo:'CRM Director',industria:'Fintech · Lending',tamano:'1,000+',plat:'ig',date:'11/29',creative:'Boost (Video)'},
+    {empresa:'Kueski',contacto:'Mariana GM',cargo:'Sr Product Mkt Mgr',industria:'Fintech · BNPL',tamano:'500-650',plat:'ig',date:'11/28',creative:'Teaser_Imagen'},
+    {empresa:'Siigo',contacto:'A Tovar Soler',cargo:'PM',industria:'SaaS Contable',tamano:'1,000+',plat:'ig',date:'11/29',creative:'Boost (Video)'},
+    {empresa:'Grupo Alfer',contacto:'Benjamin Balboa',cargo:'Director',industria:'Construcción',tamano:'Mediana (1987)',plat:'ig',date:'11/26',creative:'Teaser_Blanco'},
+    {empresa:'Instituto Cultural Helénico',contacto:'Esmeralda De Los Reyes',cargo:'Dir. Administración y Proyectos',industria:'Cultura / Educación',tamano:'Institución',plat:'ig',date:'11/28',creative:'Boost (Video)'},
+    {empresa:'EP Agencia',contacto:'Pame Roche',cargo:'CEO',industria:'Agencia BTL',tamano:'10-49',plat:'ig',date:'11/28',creative:'Boost (Video)'},
+    {empresa:'Odin Security',contacto:'Miguel Ángel Salazar',cargo:'Sales Director',industria:'Seguridad',tamano:'Pequeña-med.',plat:'ig',date:'11/28',creative:'Teaser_Imagen'},
+    {empresa:'Kyda',contacto:'Miguel Angel Sereno',cargo:'Architect',industria:'Arquitectura',tamano:'Pequeña',plat:'ig',date:'11/27',creative:'Boost (Video)'}
+  ]
+};
+
+const blackFridayCreatives=[
+  {name:'Black_Friday_Boost',type:'VID',spend:3003.89,imp:7499,reach:2156,clicks:74,ctr:0.99,cpc:40.59,cpm:400.57,conv:5,cpa:600.78},
+  {name:'Black_Friday_Teaser_Blanco',type:'IMG',spend:4365.75,imp:13875,reach:3588,clicks:175,ctr:1.26,cpc:24.95,cpm:314.68,conv:4,cpa:1091.44},
+  {name:'Black_Friday_Teaser_Imagen',type:'IMG',spend:909.63,imp:2691,reach:756,clicks:35,ctr:1.30,cpc:25.99,cpm:338.03,conv:2,cpa:454.82},
+  {name:'Black_Friday_Teaser_Bootcamps',type:'IMG',spend:491.85,imp:2106,reach:498,clicks:20,ctr:0.95,cpc:24.59,cpm:233.51,conv:0,cpa:null},
+  {name:'Black_Friday_Teaser_Bootcamps_Imagen',type:'IMG',spend:164.18,imp:722,reach:138,clicks:9,ctr:1.25,cpc:18.24,cpm:227.40,conv:0,cpa:null}
+];
+
 // ═══════════════════════════════════════════════════════════════════
 // STATE
 // ═══════════════════════════════════════════════════════════════════
@@ -1476,6 +1630,7 @@ async function renderAll(q){
   renderGoogleCampaigns(q);
   renderInsightsAll(q);
   renderBuenFin().catch(e=>console.warn('BuenFin render error',e));
+  renderBlackFriday().catch(e=>console.warn('BlackFriday render error',e));
 }
 
 function renderLiveOpportunities(data,q){
@@ -2027,6 +2182,123 @@ async function renderBuenFin(){
     bfIns.push({cls:'good',k:'SEGUIMIENTO',h:`${bfVentas} intenciones de compra reales (únicos) en Buen Fin`,p:`Vía UTM en tracking sheet: Meta <b>${buenFinData.ventasPorCanal.meta}</b> (2 prosp. + 1 RMKT), Google <b>${buenFinData.ventasPorCanal.google}</b>, Email <b>${buenFinData.ventasPorCanal.mail}</b>. ${buenFinData.ventasCompletadas?'<b>'+buenFinData.ventasCompletadas+' ventas completadas</b> con código '+buenFinData.codigoBF+' ('+buenFinData.descuento+' off) — Ingreso: <b>'+money(buenFinData.totalIngresoBF)+'</b> ('+money(buenFinData.pagoUnitario)+' c/u).':'Sin inscripciones completadas aún en el sheet de cursos.'}`});
   }
   document.getElementById('bfInsights').innerHTML=bfIns.map(insHTML).join('');
+}
+
+// ── 05 Black Friday ──
+async function renderBlackFriday(){
+  const c=blackFridayData.campaign;
+  const adsets=blackFridayData.adsets;
+  const totalLeads=c.conv;
+  const igLeads=blackFridayData.leads.filter(l=>l.plat==='ig').length;
+  const fbLeads=blackFridayData.leads.filter(l=>l.plat==='fb').length;
+  const bootcampLeads=blackFridayData.bootcampLeads.length;
+  const totalAllLeads=totalLeads+bootcampLeads;
+
+  document.getElementById('bfridayKpis').innerHTML=`
+    <div class="kc hero"><div class="kl">Inversión Black Friday</div><div class="kv mono">${moneyK(c.spend)}</div><div class="kf">Meta Ads · Leadform</div></div>
+    <div class="kc mc"><div class="kl">Leads generados</div><div class="kv mono">${totalLeads}</div><div class="kf">Clientes potenciales · CPL ${money(c.cpa)}</div></div>
+    <div class="kc"><div class="kl">Impresiones</div><div class="kv mono">${num(c.imp)}</div><div class="kf">Alcance: ${num(c.reach)}</div></div>
+    <div class="kc"><div class="kl">Clics</div><div class="kv mono">${num(c.clicks)}</div><div class="kf">CTR ${c.ctr}% · CPC ${money(c.cpc)}</div></div>
+    <div class="kc"><div class="kl">CPM</div><div class="kv mono">${money(c.cpm)}</div><div class="kf">Costo por mil impresiones</div></div>
+    <div class="kc ${blackFridayData.ventasBF>0?'good':''}"><div class="kl">Ventas BF</div><div class="kv mono">${blackFridayData.ventasBF}</div><div class="kf">${money(blackFridayData.ingresoBF)} ingreso</div></div>
+    <div class="kc"><div class="kl">Leads Bootcamp (BF)</div><div class="kv mono">${bootcampLeads}</div><div class="kf">Vía creativos BF en campaña Bootcamps</div></div>
+    <div class="kc"><div class="kl">Días activos</div><div class="kv mono">5</div><div class="kf">25-29 noviembre 2026</div></div>
+  `;
+
+  // Campaign table
+  const cpaCol=c.cpa<500?'#0A7F58':c.cpa<1000?INK:MAG;
+  document.getElementById('bfridayMetaTable').querySelector('tbody').innerHTML=`
+    <tr><td class="name">${c.name.replace(/_/g,' ')}</td><td><span class="tag ${c.st==='active'?'active':'paused'}">${c.st}</span></td><td class="mono">${money(c.spend)}</td><td class="mono">${num(c.imp)}</td><td class="mono">${num(c.reach)}</td><td class="mono">${num(c.clicks)}</td><td class="mono">${c.ctr}%</td><td class="mono">${money(c.cpc)}</td><td class="mono">${money(c.cpm)}</td><td class="mono" style="font-weight:600">${c.conv}</td><td class="mono" style="color:${cpaCol};font-weight:600">${money(c.cpa)}</td></tr>`;
+
+  // Adset table
+  document.getElementById('bfridayAdsetTable').querySelector('tbody').innerHTML=adsets.map(a=>{
+    const aCol=a.cpa&&a.cpa<500?'#0A7F58':a.cpa&&a.cpa<1000?INK:MAG;
+    return `<tr><td class="name">${a.name}</td><td><span class="tag ${a.st==='active'?'active':'paused'}">${a.st}</span></td><td class="mono">${money(a.spend)}</td><td class="mono">${num(a.imp)}</td><td class="mono">${num(a.reach)}</td><td class="mono">${num(a.clicks)}</td><td class="mono">${a.ctr}%</td><td class="mono">${money(a.cpc)}</td><td class="mono" style="font-weight:600">${a.conv}</td><td class="mono" style="color:${aCol};font-weight:600">${a.cpa?money(a.cpa):'—'}</td></tr>`;
+  }).join('')+`<tr style="border-top:2px solid var(--line)"><td class="name" style="font-weight:700">Total</td><td></td><td class="mono" style="font-weight:700">${money(c.spend)}</td><td class="mono" style="font-weight:700">${num(c.imp)}</td><td class="mono" style="font-weight:700">${num(c.reach)}</td><td class="mono" style="font-weight:700">${num(c.clicks)}</td><td></td><td></td><td class="mono" style="font-weight:700">${totalLeads}</td><td class="mono" style="font-weight:700">${money(c.cpa)}</td></tr>`;
+
+  // Sale KPIs
+  document.getElementById('bfridaySaleKpis').innerHTML=`
+    <div class="kc good"><div class="kl">Ventas completadas</div><div class="kv mono">${blackFridayData.ventasBF}</div><div class="kf">${money(blackFridayData.ingresoBF)} MXN</div></div>
+    <div class="kc"><div class="kl">Ticket promedio</div><div class="kv mono">${money(blackFridayData.ingresoBF/blackFridayData.ventasBF)}</div><div class="kf">Por inscripción</div></div>
+    <div class="kc"><div class="kl">ROAS</div><div class="kv mono">${(blackFridayData.ingresoBF/c.spend).toFixed(2)}x</div><div class="kf">Retorno sobre inversión</div></div>
+  `;
+
+  // Top 8 empresas table
+  const empresas=blackFridayData.topEmpresas;
+  document.getElementById('bfridayEmpresasTable').querySelector('tbody').innerHTML=empresas.map((e,idx)=>{
+    const platIcon=e.plat==='ig'?'📸':'📘';
+    return `<tr><td class="name" style="font-weight:600">${e.empresa}</td><td>${e.contacto}</td><td style="font-size:12px">${e.cargo}</td><td style="font-size:12px">${e.industria}</td><td style="font-size:11px;color:var(--muted)">${e.tamano}</td><td>${platIcon} ${e.plat.toUpperCase()}</td><td class="mono" style="font-size:11px">${e.date}</td><td style="font-size:11px">${e.creative}</td></tr>`;
+  }).join('');
+
+  // Creativos table
+  const sorted=[...blackFridayCreatives].sort((a,b)=>b.spend-a.spend);
+  const crTbody=document.getElementById('bfridayCreativesTable')?.querySelector('tbody');
+  if(crTbody){
+    crTbody.innerHTML=sorted.map(cr=>{
+      const typeIcon=cr.type==='VID'?'&#9654;':'&#9632;';
+      const cplStr=cr.cpa?money(cr.cpa):'—';
+      const cplCol=!cr.cpa?MUT:cr.cpa<500?'#0A7F58':cr.cpa<1000?INK:MAG;
+      return `<tr><td class="name">${cr.name.replace(/_/g,' ')}</td><td style="font-size:11px">${typeIcon} ${cr.type==='VID'?'Video':'Imagen'}</td><td style="color:var(--muted);font-size:11px">—</td><td class="mono">${money(cr.spend)}</td><td class="mono">${num(cr.imp)}</td><td class="mono">${num(cr.reach)}</td><td class="mono">${num(cr.clicks)}</td><td class="mono">${cr.ctr}%</td><td class="mono">${money(cr.cpm)}</td><td class="mono" style="font-weight:600">${cr.conv}</td><td class="mono" style="color:${cplCol};font-weight:600">${cplStr}</td></tr>`;
+    }).join('');
+  }
+
+  // Charts (wrapped in try/catch — Chart.js may not load in data: URI)
+  try{
+  const crColors=[MAG,'#111',VIO,AMB,BLUE,MUT];
+
+  kill('bfridaySpendChart');
+  const spCtx=document.getElementById('bfridaySpendChart');
+  if(spCtx){
+    const names=sorted.map(cr=>cr.name.replace(/Black_Friday_/g,'').replace(/_/g,' '));
+    reg_['bfridaySpendChart']=new Chart(spCtx,{type:'bar',data:{labels:names,datasets:[{data:sorted.map(cr=>cr.spend),backgroundColor:crColors.slice(0,sorted.length),borderRadius:4,barThickness:22}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>money(c.raw)}}},scales:{x:{grid:{color:LINE,drawTicks:false},ticks:{font:{family:'IBM Plex Mono',size:10},callback:v=>moneyK(v)}},y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+  }
+
+  kill('bfridayLeadChart');
+  const lcCtx=document.getElementById('bfridayLeadChart');
+  if(lcCtx){
+    const withLeads=sorted.filter(cr=>cr.conv>0);
+    const names2=withLeads.length?withLeads.map(cr=>cr.name.replace(/Black_Friday_/g,'').replace(/_/g,' ')):['Sin leads'];
+    const data2=withLeads.length?withLeads.map(cr=>cr.conv):[0];
+    reg_['bfridayLeadChart']=new Chart(lcCtx,{type:'bar',data:{labels:names2,datasets:[{data:data2,backgroundColor:withLeads.length?crColors.slice(0,withLeads.length):['#E5E7EB'],borderRadius:4,barThickness:22}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' leads'}}},scales:{x:{grid:{color:LINE,drawTicks:false},ticks:{font:{family:'IBM Plex Mono',size:10},stepSize:1}},y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+  }
+
+  kill('bfridayPlatChart');
+  const plCtx=document.getElementById('bfridayPlatChart');
+  if(plCtx){
+    reg_['bfridayPlatChart']=new Chart(plCtx,{type:'doughnut',data:{labels:['Instagram','Facebook'],datasets:[{data:[igLeads,fbLeads],backgroundColor:[MAG,BLUE],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8,padding:14}},tooltip:{callbacks:{label:c=>c.label+': '+c.raw+' leads'}}}}});
+  }
+
+  kill('bfridayAdsetChart');
+  const asCtx=document.getElementById('bfridayAdsetChart');
+  if(asCtx){
+    const asColors=[MAG,VIO,LIME,AMB];
+    reg_['bfridayAdsetChart']=new Chart(asCtx,{type:'bar',data:{labels:adsets.map(a=>a.name.replace('MX_MF_25-50_FBIG_','')),datasets:[{data:adsets.map(a=>a.conv),backgroundColor:asColors,borderRadius:4,barThickness:22}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' leads'}}},scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{grid:{color:LINE,drawTicks:false},ticks:{font:{family:'IBM Plex Mono',size:10},stepSize:1}}}}});
+  }
+  }catch(e){console.warn('BF charts skipped (Chart.js not available)',e);}
+
+  // Insights
+  const insHTML=i=>`<div class="ins ${i.cls}"><div class="k mono">${i.k}</div><h4>${i.h}</h4><p>${i.p}</p></div>`;
+  const bfIns=[];
+  bfIns.push({cls:'good',k:'INVERSIÓN',h:`${money(c.spend)} invertidos en 5 días`,p:`${totalLeads} leads a CPL <b>${money(c.cpa)}</b>. ${c.imp} impresiones con alcance de ${num(c.reach)} personas únicas. CTR ${c.ctr}% con CPC de ${money(c.cpc)}.`});
+
+  const bestAdset=adsets.reduce((a,b)=>a.cpa&&b.cpa?(a.cpa<b.cpa?a:b):a.cpa?a:b);
+  bfIns.push({cls:'good',k:'MEJOR ADSET',h:`"${bestAdset.name}" — CPL ${money(bestAdset.cpa)}`,p:`${bestAdset.conv} leads con inversión de <b>${money(bestAdset.spend)}</b>. CTR ${bestAdset.ctr}% — el segmento con mejor relación costo-resultado.`});
+
+  const bestCr=sorted.find(cr=>cr.conv>0&&cr.cpa);
+  if(bestCr){
+    bfIns.push({cls:'good',k:'TOP CREATIVO',h:`"${bestCr.name.replace(/_/g,' ')}" — CPL ${money(bestCr.cpa)}`,p:`${bestCr.conv} leads, ${num(bestCr.imp)} impresiones, CTR ${bestCr.ctr}%. Tipo: ${bestCr.type==='VID'?'Video':'Imagen'}.`});
+  }
+
+  bfIns.push({cls:igLeads>fbLeads?'good':'watch',k:'PLATAFORMA',h:`Instagram domina con ${igLeads} de ${totalLeads} leads (${Math.round(igLeads/totalLeads*100)}%)`,p:`Facebook aportó ${fbLeads} leads. Instagram muestra mejor rendimiento para audiencia B2B en esta campaña de leadform.`});
+
+  if(blackFridayData.ventasBF>0){
+    const roas=(blackFridayData.ingresoBF/c.spend).toFixed(2);
+    bfIns.push({cls:parseFloat(roas)>=0.4?'good':'watch',k:'VENTA BF',h:`${blackFridayData.ventasBF} venta completada · ${money(blackFridayData.ingresoBF)}`,p:`ROAS ${roas}x. Ingreso de <b>${money(blackFridayData.ingresoBF)}</b> contra inversión de <b>${money(c.spend)}</b>. Los ${totalLeads} leads restantes están en seguimiento.`});
+  }
+
+  bfIns.push({cls:'good',k:'EMPRESAS',h:`Top 8 empresas identificadas de ${totalLeads} leads`,p:`Destaca <b>Konfío</b> (1,000+ emp, fintech lending), <b>Kueski</b> (500-650 emp, BNPL), <b>Siigo</b> (1,000+ emp, SaaS contable). Perfiles de decisión: Directors, CEOs, PMs.`});
+
+  document.getElementById('bfridayInsights').innerHTML=bfIns.map(insHTML).join('');
 }
 
 // ═══════════════════════════════════════════════════════════════════
