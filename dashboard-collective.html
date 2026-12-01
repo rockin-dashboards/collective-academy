@@ -1523,12 +1523,12 @@ const buenFinCreatives=[
 
 // â”€â”€ Black Friday 2026 data (25-29 nov, Leadform) â”€â”€
 const blackFridayData={
-  campaign:{name:'Black_Friday_Leadform',st:'active',spend:8935.30,imp:26893,reach:7136,clicks:313,ctr:1.16,cpc:28.55,cpm:332.25,conv:11,convType:'clientes potenciales',cpa:812.30},
+  campaign:{name:'Black_Friday_Leadform',st:'active',spend:8935.30,imp:26893,reach:7136,clicks:313,ctr:1.16,cpc:28.55,cpm:332.25,conv:15,convType:'clientes potenciales',cpa:595.69},
   adsets:[
     {name:'MX_MF_25-50_FBIG_RMKT',st:'active',spend:1192.52,imp:4288,reach:985,clicks:36,ctr:0.84,cpc:33.13,conv:1,cpa:1192.52},
     {name:'Cursos y compradores',st:'active',spend:987.41,imp:2874,reach:1123,clicks:28,ctr:0.97,cpc:35.26,conv:1,cpa:987.41},
-    {name:'Nivel_Educación',st:'active',spend:3862.15,imp:11431,reach:2918,clicks:142,ctr:1.24,cpc:27.20,conv:5,cpa:772.43},
-    {name:'ADV+',st:'active',spend:2893.22,imp:8300,reach:2110,clicks:107,ctr:1.29,cpc:27.04,conv:4,cpa:723.31}
+    {name:'Nivel_Educación',st:'active',spend:3862.15,imp:11431,reach:2918,clicks:142,ctr:1.24,cpc:27.20,conv:7,cpa:551.74},
+    {name:'ADV+',st:'active',spend:2893.22,imp:8300,reach:2110,clicks:107,ctr:1.29,cpc:27.04,conv:6,cpa:482.20}
   ],
   leads:[
     {name:'Erika L',empresa:'Ar',cargo:'Subdirector',plat:'ig',date:'11/25',creative:'Teaser_Blanco',adset:'RMKT'},
@@ -1563,7 +1563,7 @@ const blackFridayData={
 };
 
 const blackFridayCreatives=[
-  {name:'Black_Friday_Boost',type:'VID',spend:3003.89,imp:7499,reach:2156,clicks:74,ctr:0.99,cpc:40.59,cpm:400.57,conv:5,cpa:600.78},
+  {name:'Black_Friday_Boost',type:'VID',spend:3003.89,imp:7499,reach:2156,clicks:74,ctr:0.99,cpc:40.59,cpm:400.57,conv:9,cpa:333.77},
   {name:'Black_Friday_Teaser_Blanco',type:'IMG',spend:4365.75,imp:13875,reach:3588,clicks:175,ctr:1.26,cpc:24.95,cpm:314.68,conv:4,cpa:1091.44},
   {name:'Black_Friday_Teaser_Imagen',type:'IMG',spend:909.63,imp:2691,reach:756,clicks:35,ctr:1.30,cpc:25.99,cpm:338.03,conv:2,cpa:454.82},
   {name:'Black_Friday_Teaser_Bootcamps',type:'IMG',spend:491.85,imp:2106,reach:498,clicks:20,ctr:0.95,cpc:24.59,cpm:233.51,conv:0,cpa:null},
@@ -2282,7 +2282,20 @@ async function renderBlackFriday(){
     const asColors=[MAG,VIO,LIME,AMB];
     reg_['bfridayAdsetChart']=new Chart(asCtx,{type:'bar',data:{labels:adsets.map(a=>a.name.replace('MX_MF_25-50_FBIG_','')),datasets:[{data:adsets.map(a=>a.conv),backgroundColor:asColors,borderRadius:4,barThickness:22}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' leads'}}},scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{grid:{color:LINE,drawTicks:false},ticks:{font:{family:'IBM Plex Mono',size:10},stepSize:1}}}}});
   }
-  }catch(e){console.warn('BF charts skipped (Chart.js not available)',e);}
+  }catch(e){
+    console.warn('BF charts skipped (Chart.js not available)',e);
+    const maxSpend=Math.max(...sorted.map(cr=>cr.spend));
+    const maxConv=Math.max(...sorted.map(cr=>cr.conv),1);
+    const barColors=[MAG,'#111',VIO,AMB,BLUE,MUT];
+    const spEl=document.getElementById('bfridaySpendChart')?.parentElement;
+    if(spEl) spEl.innerHTML=sorted.map((cr,i)=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="width:110px;font-size:11px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${cr.name.replace(/Black_Friday_/g,'').replace(/_/g,' ')}</div><div style="flex:1;background:var(--line,#E4E5E9);border-radius:4px;height:22px;overflow:hidden"><div style="width:${(cr.spend/maxSpend*100).toFixed(1)}%;height:100%;background:${barColors[i]||MUT};border-radius:4px;transition:width .4s"></div></div><div style="font-size:11px;font-family:'IBM Plex Mono';min-width:70px">${money(cr.spend)}</div></div>`).join('');
+    const lcEl=document.getElementById('bfridayLeadChart')?.parentElement;
+    if(lcEl){const wl=sorted.filter(cr=>cr.conv>0);lcEl.innerHTML=wl.map((cr,i)=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="width:110px;font-size:11px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${cr.name.replace(/Black_Friday_/g,'').replace(/_/g,' ')}</div><div style="flex:1;background:var(--line,#E4E5E9);border-radius:4px;height:22px;overflow:hidden"><div style="width:${(cr.conv/maxConv*100).toFixed(1)}%;height:100%;background:${barColors[i]||MUT};border-radius:4px;transition:width .4s"></div></div><div style="font-size:11px;font-family:'IBM Plex Mono';min-width:30px">${cr.conv}</div></div>`).join('');}
+    const plEl=document.getElementById('bfridayPlatChart')?.parentElement;
+    if(plEl){const total=igLeads+fbLeads||1;plEl.innerHTML=`<div style="display:flex;gap:12px;align-items:center;justify-content:center;padding:16px 0"><div style="text-align:center"><div style="width:80px;height:80px;border-radius:50%;background:conic-gradient(${MAG} 0% ${(igLeads/total*100).toFixed(1)}%, ${BLUE} ${(igLeads/total*100).toFixed(1)}% 100%);margin:0 auto 8px"></div></div><div style="font-size:12px;line-height:2"><div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${MAG};margin-right:6px"></span>Instagram: ${igLeads}</div><div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${BLUE};margin-right:6px"></span>Facebook: ${fbLeads}</div></div></div>`;}
+    const asEl=document.getElementById('bfridayAdsetChart')?.parentElement;
+    if(asEl){const asColors=[MAG,VIO,LIME,AMB];const maxAs=Math.max(...adsets.map(a=>a.conv),1);asEl.innerHTML=adsets.map((a,i)=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="width:110px;font-size:11px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.name.replace('MX_MF_25-50_FBIG_','')}</div><div style="flex:1;background:var(--line,#E4E5E9);border-radius:4px;height:22px;overflow:hidden"><div style="width:${(a.conv/maxAs*100).toFixed(1)}%;height:100%;background:${asColors[i]||MUT};border-radius:4px;transition:width .4s"></div></div><div style="font-size:11px;font-family:'IBM Plex Mono';min-width:30px">${a.conv}</div></div>`).join('');}
+  }
 
   // Insights
   const insHTML=i=>`<div class="ins ${i.cls}"><div class="k mono">${i.k}</div><h4>${i.h}</h4><p>${i.p}</p></div>`;
