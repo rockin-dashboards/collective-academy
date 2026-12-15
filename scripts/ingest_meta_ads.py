@@ -40,6 +40,57 @@ OBJ_MAP = {
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(PROJECT, "data", "meta_ads_data.json")
 
+# Esta cuenta reporta las conversiones con nombres propios del dataset
+# (offsite_submit_application_add_meta_leads, offsite_complete_registration_add_meta_leads…),
+# no solo con los action_type estándar de Meta. Por eso cada categoría lista
+# todos sus alias: si solo se busca el nombre estándar, campañas como
+# Resolutions quedan con 0 conversiones aunque sí estén convirtiendo.
+# El orden define la prioridad cuando una campaña tiene varias categorías.
+CONV_RULES = [
+    ("registros", (
+        "offsite_conversion.fb_pixel_complete_registration",
+        "complete_registration",
+        "omni_complete_registration",
+    )),
+    ("compras", (
+        "offsite_conversion.fb_pixel_purchase",
+        "purchase",
+        "omni_purchase",
+        "web_in_store_purchase",
+        "onsite_web_purchase",
+    )),
+    ("aplicaciones", (
+        "submit_application",
+        "offsite_submit_application_add_meta_leads",
+        "offsite_submit_application_add_20_s_calls",
+    )),
+    ("leads", (
+        "offsite_conversion.fb_pixel_lead",
+        "lead",
+        "leadgen.other",
+        "onsite_conversion.lead_grouped",
+    )),
+]
+
+
+def pick_conversion(actions):
+    """Devuelve (conversiones, etiqueta) para la primera categoría con datos.
+
+    Dentro de una categoría los alias cuentan lo mismo medido de distintas
+    formas, así que se toma el valor más alto (nunca se suman).
+    """
+    by_type = {}
+    for a in actions or []:
+        try:
+            by_type[a.get("action_type")] = int(float(a.get("value", 0)))
+        except (TypeError, ValueError):
+            continue
+    for label, aliases in CONV_RULES:
+        values = [by_type[a] for a in aliases if by_type.get(a)]
+        if values:
+            return max(values), label
+    return 0, ""
+
 
 def meta_get(endpoint, params=None):
     p = params or {}
@@ -75,20 +126,7 @@ def fetch_campaigns(since, until):
         ctr = round(float(ins.get("ctr", 0)), 2)
         cpc = round(float(ins.get("cpc", 0)), 2)
 
-        conv = 0
-        conv_type = ""
-        actions = ins.get("actions", [])
-        for act_type, label in [
-            ("offsite_conversion.fb_pixel_complete_registration", "registros"),
-            ("offsite_conversion.fb_pixel_purchase", "compras"),
-            ("offsite_conversion.fb_pixel_lead", "leads"),
-            ("submit_application", "aplicaciones"),
-        ]:
-            match = next((a for a in actions if a.get("action_type") == act_type), None)
-            if match:
-                conv = int(match["value"])
-                conv_type = label
-                break
+        conv, conv_type = pick_conversion(ins.get("actions", []))
 
         cpa = round(spent / conv, 2) if conv > 0 else None
         camps.append({
